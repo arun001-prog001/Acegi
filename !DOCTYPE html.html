@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>April Fool 😄</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        transition: all 0.5s ease;
+    }
+
+    .form-page {
+        background-color: black;
+        color: white;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .result-page {
+        background: linear-gradient(45deg, red, yellow, blue, green, pink);
+        color: black;
+        height: 100vh;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    input, button {
+        padding: 10px;
+        margin: 10px;
+        border-radius: 5px;
+        border: none;
+    }
+
+    button {
+        background-color: white;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div class="form-page" id="formPage">
+    <h1>Enter your details 😎</h1>
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="number" id="age" placeholder="Your Age">
+    <button onclick="showJoke()">Submit</button>
+</div>
+
+<div class="result-page" id="resultPage">
+    <h1 id="message"></h1>
+    <p id="joke"></p>
+</div>
+
+<script>
+function showJoke() {
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+
+    if (!name || !age) {
+        alert("Enter both name and age!");
+        return;
+    }
+
+    const jokes = [
+        "Why don’t programmers like nature? Too many bugs 🐛",
+        "I told my computer I needed a break… it froze 😂",
+        "Why did the student eat his homework? Teacher said it was a piece of cake 🍰",
+        "You are not old... just a classic 😎"
+    ];
+
+    const randomJoke = jokes[Math.floor(Math.random() * jokes.length)];
+
+    document.getElementById("formPage").style.display = "none";
+    document.getElementById("resultPage").style.display = "flex";
+
+    document.getElementById("message").innerText =
+        `Happy April Fool's Day, ${name}! 🎉`;
+
+    document.getElementById("joke").innerText =
+        `Here's a joke for you:\n\n${randomJoke}`;
+}
+</script>
+
+</body>
+</html>
